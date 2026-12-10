@@ -50,7 +50,9 @@ final class EquipmentManagementTest extends IntegrationTestCase
 
         $this->check('Confocal Microscope: status Available → Maintenance; student1 has it approved tomorrow',
             [
-                'message'         => "Saved changes to Confocal Microscope. It's now Maintenance. 1 upcoming booking was not cancelled. Review it in the approval queue.",
+                'message'         => "Saved changes to Confocal Microscope. It's now Maintenance. 1 upcoming booking was not cancelled."
+                                   . " If it's pending, you can reject it in the approval queue."
+                                   . " If it's approved, only its requester can cancel it, before it starts.",
                 'equipment'       => 'Maintenance',
                 'booking status'  => 'Approved',
             ],

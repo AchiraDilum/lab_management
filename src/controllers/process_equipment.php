@@ -138,9 +138,12 @@
                 $stmt->execute([$equipment_id, date('Y-m-d H:i:s')]);
                 $upcoming = (int)$stmt->fetchColumn();
                 if ($upcoming > 0) {
+                    // Admins can reject pending requests, but only the requester can cancel an approved booking.
                     $message .= $upcoming === 1
-                        ? ' 1 upcoming booking was not cancelled. Review it in the approval queue.'
-                        : " {$upcoming} upcoming bookings were not cancelled. Review them in the approval queue.";
+                        ? " 1 upcoming booking was not cancelled. If it's pending, you can reject it in the approval queue."
+                          . " If it's approved, only its requester can cancel it, before it starts."
+                        : " {$upcoming} upcoming bookings were not cancelled. You can reject pending ones in the approval queue."
+                          . ' Only their requesters can cancel approved ones, before they start.';
                 }
             }
         }
