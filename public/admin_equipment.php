@@ -554,9 +554,12 @@
 
                 function updateStatusNote() {
                     const show = actionInput.value === 'update' && upcoming > 0 && selectedStatus() !== 'Available';
+                    // Admins can reject pending requests, but only the requester can cancel an approved booking.
                     statusNote.textContent = !show ? '' : upcoming === 1
-                        ? '1 upcoming booking stays as it is. Review it in the approval queue after saving.'
-                        : upcoming + ' upcoming bookings stay as they are. Review them in the approval queue after saving.';
+                        ? '1 upcoming booking stays as it is. If it\'s pending, you can reject it in the approval queue after saving.'
+                          + ' If it\'s approved, only its requester can cancel it, before it starts.'
+                        : upcoming + ' upcoming bookings stay as they are. You can reject pending ones in the approval queue after saving.'
+                          + ' Only their requesters can cancel approved ones, before they start.';
                     statusNote.hidden = !show;
                 }
 

@@ -3,7 +3,7 @@
 Written by the last test run (`php tools/phpunit.phar`). Run the tests again rather than editing it.
 A run of only some tests lists only those.
 
-- Run: Thu 10 Dec 2026, 19:08 +0530
+- Run: Thu 10 Dec 2026, 21:04 +0530
 - PHP 8.2.4, PHPUnit 11.5.58
 - 83 cases: 83 passed, 0 failed
 
@@ -98,4 +98,4 @@ A run of only some tests lists only those.
 | IT-27 | Admin tries to deactivate their own account | admin deactivates admin (themself) | message: You can't change the status of your own account.<br>status: Active | message: You can't change the status of your own account.<br>status: Active | ✅ Pass |
 | IT-28 | Admin adds equipment, with the asset tag typed in lower case | name "Benchtop pH Meter", tag " lab-0100 ", category "Analytical", location "Lab B - Room 204" | message: Added Benchtop pH Meter (LAB-0100).<br>saved tag: LAB-0100<br>status: Available | message: Added Benchtop pH Meter (LAB-0100).<br>saved tag: LAB-0100<br>status: Available | ✅ Pass |
 | IT-29 | Admin adds equipment with an asset tag that is taken | name "Second Microscope", tag "lab-0001" (LAB-0001 is the Confocal Microscope) | error: That tag is already used by Confocal Microscope.<br>equipment items: 5 | error: That tag is already used by Confocal Microscope.<br>equipment items: 5 | ✅ Pass |
-| IT-30 | Admin sets equipment with an upcoming booking to Maintenance | Confocal Microscope: status Available → Maintenance; student1 has it approved tomorrow | message: Saved changes to Confocal Microscope. It's now Maintenance. 1 upcoming booking was not cancelled. Review it in the approval queue.<br>equipment: Maintenance<br>booking status: Approved | message: Saved changes to Confocal Microscope. It's now Maintenance. 1 upcoming booking was not cancelled. Review it in the approval queue.<br>equipment: Maintenance<br>booking status: Approved | ✅ Pass |
+| IT-30 | Admin sets equipment with an upcoming booking to Maintenance | Confocal Microscope: status Available → Maintenance; student1 has it approved tomorrow | message: Saved changes to Confocal Microscope. It's now Maintenance. 1 upcoming booking was not cancelled. If it's pending, you can reject it in the approval queue. If it's approved, only its requester can cancel it, before it starts.<br>equipment: Maintenance<br>booking status: Approved | message: Saved changes to Confocal Microscope. It's now Maintenance. 1 upcoming booking was not cancelled. If it's pending, you can reject it in the approval queue. If it's approved, only its requester can cancel it, before it starts.<br>equipment: Maintenance<br>booking status: Approved | ✅ Pass |
