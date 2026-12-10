@@ -1,0 +1,14 @@
+# XAMPP serves this whole folder from htdocs, but only public/ is meant to be reachable.
+# config/, src/, database/, the docs and .git stay private.
+RewriteEngine On
+
+# This folder's URL path under htdocs. Change it if the folder is renamed.
+RewriteBase /lab_management/
+
+# The app's address, and page links from before the pages moved into public/, go to public/.
+RewriteRule ^$ public/ [R=302,L]
+RewriteRule ^([A-Za-z_]+\.php)$ public/$1 [R=302,L]
+
+# Everything else outside public/ is refused. (The folder's own address, with or without
+# its trailing slash, is the empty path; it is left to the rule above and to Apache.)
+RewriteRule ^(?!public(?:/|$)). - [F]

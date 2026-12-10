@@ -1,0 +1,22 @@
+# Local database credentials (see config/db.php)
+config/db.local.php
+
+# Machine-specific Claude Code settings
+.claude/settings.local.json
+
+# IDE metadata
+.vscode/
+.idea/
+
+# OS cache files
+.DS_Store
+Thumbs.db
+
+# PHPUnit: the downloaded phar (README.md, "Running the tests") and its result cache
+tools/
+.phpunit.cache/
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
