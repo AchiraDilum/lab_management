@@ -41,14 +41,17 @@ Then run every test from the project folder. MySQL must be running.
 /Applications/XAMPP/xamppfiles/bin/php tools/phpunit.phar --testdox
 ```
 
-Add `--testsuite Unit` or `--testsuite Integration` to run one suite, or `--filter IT-09` to run one case.
+Add `--testsuite Unit` or `--testsuite Integration` to run one suite. To run part of a suite, use `--filter`:
+
+- a unit case by its ID, such as `--filter UT-05`
+- integration tests by class or method name, such as `--filter BookingTest` or `--filter testBookFreeSlot`. Their IDs (IT-01 to IT-30) are only labels, so `--filter IT-09` matches nothing.
 
 - **Unit tests** (`tests/Unit/`, UT-01 to UT-53) check the validation rules in `src/includes/validation.php` directly: field formats and lengths, booking times, the per-role booking limit, and password rules. They don't need the database or a web server.
 - **Integration tests** (`tests/Integration/`, IT-01 to IT-30) use the app the way a browser does: they sign in, post the real forms and check both the message the page shows and what was saved. They cover signing in, booking, cancelling, approvals, and the user and equipment management pages.
 
 The integration tests never touch the `lab_management` database or Apache. They build a throwaway `lab_management_test` database from `database/schema.sql` and `seed.sql` before each test, run the app on PHP's built-in web server at `127.0.0.1:8765`, and drop the database at the end. Set `LAB_TEST_PORT` if that port is taken, or `LAB_MYSQL_BIN` if the `mysql` client is somewhere else.
 
-Each run writes the test cases, with their input, expected result, actual result and pass/fail, to `tests/results/test-cases.md`.
+Each run writes the test cases, with their input, expected result, actual result and pass/fail, to `tests/results/test-cases.md`. A partial run lists only its own cases, so run the whole suite before committing that file.
 
 ## Directory structure
 
