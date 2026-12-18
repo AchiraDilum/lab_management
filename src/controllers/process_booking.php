@@ -1,6 +1,7 @@
 <?php
 
     require __DIR__ . '/../auth/session.php';
+    require __DIR__ . '/../includes/helpers.php';
     require __DIR__ . '/../../config/db.php';
     require __DIR__ . '/../includes/validation.php';
     start_session();
@@ -26,11 +27,6 @@
         $_SESSION['booking_form'] = ['values' => $values, 'errors' => $errors];
         header('Location: ' . catalog_page());
         exit;
-    }
-
-    function post_string($key) {
-        $value = $_POST[$key] ?? '';
-        return is_string($value) ? $value : '';
     }
 
     function describe_range($start, $end) {

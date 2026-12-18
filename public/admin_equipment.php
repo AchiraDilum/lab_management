@@ -1,6 +1,7 @@
 <?php
 
     require __DIR__ . '/../src/auth/session.php';
+    require __DIR__ . '/../src/includes/helpers.php';
     require __DIR__ . '/../config/db.php';
     start_session();
 
@@ -24,11 +25,6 @@
     $tab = 'equipment';
 
     const STATUSES = ['Available', 'Maintenance', 'Decommissioned'];
-
-    function get_string($key) {
-        $value = $_GET[$key] ?? '';
-        return is_string($value) ? $value : '';
-    }
 
     $per_page = 10;
     $filters  = [
@@ -145,9 +141,6 @@
         'Decommissioned' => 'Retired, kept on record',
     ];
 
-    function js_value($value) {
-        return json_encode($value, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
-    }
 ?>
 <!DOCTYPE html>
 <html lang="en" class="scheme-dark has-[dialog[open]]:overflow-hidden">
