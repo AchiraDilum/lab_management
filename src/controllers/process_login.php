@@ -1,25 +1,15 @@
 <?php
 
     require __DIR__ . '/../auth/session.php';
+    require __DIR__ . '/../includes/helpers.php';
     require __DIR__ . '/../../config/db.php';
     start_session();
-
-    const ROLE_HOME = [
-        'Admin'      => 'admin_dashboard.php',
-        'Researcher' => 'dashboard.php',
-        'Student'    => 'dashboard.php',
-    ];
 
     function fail_login($message, $identifier = '', $role = '', $invalid = []) {
         $_SESSION['login_error'] = $message;
         $_SESSION['login_old']   = ['identifier' => $identifier, 'role' => $role, 'invalid' => $invalid];
         header('Location: index.php');
         exit;
-    }
-
-    function post_string($key) {
-        $value = $_POST[$key] ?? '';
-        return is_string($value) ? $value : '';
     }
 
     if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] === TRUE) {

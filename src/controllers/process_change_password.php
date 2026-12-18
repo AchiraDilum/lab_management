@@ -1,26 +1,16 @@
 <?php
 
     require __DIR__ . '/../auth/session.php';
+    require __DIR__ . '/../includes/helpers.php';
     require __DIR__ . '/../../config/db.php';
     require __DIR__ . '/../includes/validation.php';
     start_session();
-
-    const ROLE_HOME = [
-        'Admin'      => 'admin_dashboard.php',
-        'Researcher' => 'dashboard.php',
-        'Student'    => 'dashboard.php',
-    ];
 
     function fail_change($message, $invalid = []) {
         $_SESSION['password_error']   = $message;
         $_SESSION['password_invalid'] = $invalid;
         header('Location: change_password.php');
         exit;
-    }
-
-    function post_string($key) {
-        $value = $_POST[$key] ?? '';
-        return is_string($value) ? $value : '';
     }
 
     if (($_SESSION['loggedin'] ?? false) !== TRUE) {
