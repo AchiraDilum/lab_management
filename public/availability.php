@@ -23,8 +23,15 @@
     }
 
     $equipment_id = (int)get_string('equipment_id');
-    $from = DateTimeImmutable::createFromFormat('!Y-m-d', get_string('from'));
-    $to   = DateTimeImmutable::createFromFormat('!Y-m-d', get_string('to'));
+    // createFromFormat() rolls an impossible date over (2026-12-32 becomes 2027-01-01),
+    // so a date only counts if it reads back exactly as it was sent.
+    function parse_date($value) {
+        $date = DateTimeImmutable::createFromFormat('!Y-m-d', $value);
+        return $date && $date->format('Y-m-d') === $value ? $date : false;
+    }
+
+    $from = parse_date(get_string('from'));
+    $to   = parse_date(get_string('to'));
 
     if ($equipment_id <= 0 || !$from || !$to || $to <= $from || $from->diff($to)->days > 14) {
         respond(400, ['error' => 'Give equipment_id, and from/to dates (YYYY-MM-DD) up to 14 days apart.']);
