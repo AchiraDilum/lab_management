@@ -1,6 +1,7 @@
 <?php
 
     require __DIR__ . '/../src/auth/session.php';
+    require __DIR__ . '/../src/includes/helpers.php';
     require __DIR__ . '/../config/db.php';
     start_session();
 
@@ -11,11 +12,6 @@
         http_response_code($status);
         echo json_encode($body);
         exit;
-    }
-
-    function get_string($key) {
-        $value = $_GET[$key] ?? '';
-        return is_string($value) ? $value : '';
     }
 
     if (($_SESSION['loggedin'] ?? false) !== TRUE) {
